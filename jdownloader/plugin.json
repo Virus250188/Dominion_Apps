@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schemas/plugin.schema.json",
+  "apiVersion": 2,
+  "id": "jdownloader",
+  "name": "JDownloader",
+  "version": "2.2.0",
+  "author": "Miguel",
+  "description": "MyJDownloader — Linkgrabber-Zähler, Download-Geschwindigkeit, laufende Downloads und Steuerung",
+  "category": "Downloads",
+  "icon": "jdownloader",
+  "color": "#89C236",
+  "website": "https://my.jdownloader.org",
+  "configFields": [
+    { "key": "apiUrl", "label": "JDownloader-Adresse", "type": "url", "placeholder": "http://192.168.1.50:5800", "description": "Deine eigene JDownloader-Oberfläche — wird beim Klick auf die Kachel geöffnet. Kein Standardwert möglich, weil die Adresse bei jedem anders ist. Die Datenverbindung läuft davon unabhängig immer über die MyJDownloader-Cloud.", "required": true },
+    { "key": "email", "label": "MyJDownloader E-Mail", "type": "text", "placeholder": "du@example.com", "description": "Dieselben Zugangsdaten wie auf my.jdownloader.org.", "required": true },
+    { "key": "password", "label": "MyJDownloader Passwort", "type": "password", "placeholder": "Passwort", "description": "Wird verschlüsselt gespeichert und nie an den Browser gesendet.", "required": true },
+    { "key": "deviceName", "label": "Geräte-Name", "type": "text", "placeholder": "leer = erstes Gerät", "description": "Name des JDownloaders (z.B. dein NAS). Leer lassen für das erste Gerät im Konto.", "required": false }
+  ],
+  "statOptions": [
+    { "key": "linkgrabber", "label": "Linkgrabber", "description": "Links, die im Linkgrabber auf Verarbeitung warten", "defaultEnabled": true },
+    { "key": "speed", "label": "Download-Speed", "description": "Aktuelle Gesamt-Download-Geschwindigkeit", "defaultEnabled": true },
+    { "key": "running", "label": "Aktive Downloads", "description": "Anzahl laufender Download-Pakete", "defaultEnabled": true },
+    { "key": "queued", "label": "In Warteschlange", "description": "Pakete in der Download-Liste", "defaultEnabled": false },
+    { "key": "online", "label": "Online-Links", "description": "Als online geprüfte Links im Linkgrabber", "defaultEnabled": false }
+  ],
+  "supportedSizes": ["1x1", "2x1", "2x2"],
+  "supportsNotifications": true,
+  "notificationRules": [
+    { "id": "download-finished", "label": "Download fertig", "description": "Ein Paket wurde vollständig heruntergeladen", "severity": "info", "defaultEnabled": true },
+    { "id": "new-links", "label": "Neue Links im Linkgrabber", "description": "Neue Links sind im Linkgrabber eingetroffen", "severity": "info", "defaultEnabled": true },
+    { "id": "downloads-idle", "label": "Downloads beendet", "description": "Keine aktiven Downloads mehr (Warteschlange leer/gestoppt)", "severity": "info", "defaultEnabled": false }
+  ],
+  "actions": [
+    { "key": "start-downloads", "label": "Start", "icon": "play", "successMessage": "Downloads gestartet" },
+    { "key": "pause-downloads", "label": "Pause", "icon": "pause", "successMessage": "Downloads pausiert" },
+    { "key": "resume-downloads", "label": "Weiter", "icon": "play", "successMessage": "Downloads fortgesetzt" },
+    { "key": "stop-downloads", "label": "Stop", "icon": "square", "confirm": "Alle laufenden Downloads stoppen?", "successMessage": "Downloads gestoppt" },
+    { "key": "grab-all", "label": "Linkgrabber starten", "icon": "download", "confirm": "Alle Pakete aus dem Linkgrabber in die Downloadliste verschieben und starten?", "successMessage": "Linkgrabber-Pakete gestartet" },
+    { "key": "clear-linkgrabber", "label": "Linkgrabber leeren", "icon": "trash-2", "confirm": "Wirklich alle Links im Linkgrabber verwerfen?", "successMessage": "Linkgrabber geleert" }
+  ],
+  "widgets": {
+    "2x1": {
+      "type": "column",
+      "gap": 6,
+      "children": [
+        { "type": "stats", "max": 3 },
+        {
+          "type": "row",
+          "gap": 6,
+          "children": [
+            { "type": "button", "action": "start-downloads", "label": "Start", "icon": "play", "showIf": "widgetData.isStopped" },
+            { "type": "button", "action": "resume-downloads", "label": "Weiter", "icon": "play", "showIf": "widgetData.isPaused" },
+            { "type": "button", "action": "pause-downloads", "label": "Pause", "icon": "pause", "showIf": "widgetData.isRunning" },
+            { "type": "button", "action": "grab-all", "label": "Grab", "icon": "download", "showIf": "widgetData.hasLinkgrabber" }
+          ]
+        }
+      ]
+    },
+    "2x2": {
+      "type": "column",
+      "gap": 8,
+      "children": [
+        { "type": "gauge", "value": "widgetData.overallProgress", "label": "Fortschritt", "color": "#f97316", "size": 64 },
+        { "type": "stats", "max": 3 },
+        { "type": "list", "items": "widgetData.downloads", "primary": "{name}", "secondary": "{progress}% · {speedText}", "icon": "download", "max": 2 },
+        {
+          "type": "row",
+          "gap": 6,
+          "children": [
+            { "type": "button", "action": "start-downloads", "label": "Start", "icon": "play", "showIf": "widgetData.isStopped" },
+            { "type": "button", "action": "resume-downloads", "label": "Weiter", "icon": "play", "showIf": "widgetData.isPaused" },
+            { "type": "button", "action": "pause-downloads", "label": "Pause", "icon": "pause", "showIf": "widgetData.isRunning" },
+            { "type": "button", "action": "stop-downloads", "label": "Stop", "icon": "square", "variant": "danger", "showIf": "widgetData.canStop" },
+            { "type": "button", "action": "grab-all", "label": "Grab", "icon": "download", "showIf": "widgetData.hasLinkgrabber" },
+            { "type": "button", "action": "clear-linkgrabber", "label": "Leeren", "icon": "trash-2", "variant": "ghost", "showIf": "widgetData.hasLinkgrabber" }
+          ]
+        },
+        { "type": "text", "content": "{widgetData.statusText}", "variant": "muted", "align": "center" }
+      ]
+    }
+  }
+}

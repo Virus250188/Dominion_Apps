@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Virus250188/Dominion_Public/main/docs/schemas/plugin.schema.json",
+  "apiVersion": 2,
+  "id": "my-service",
+  "name": "My Service",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Kurzbeschreibung — was zeigt die Kachel an?",
+  "category": "System",
+  "icon": "activity",
+  "color": "#8b5cf6",
+  "configFields": [
+    {
+      "key": "apiUrl",
+      "label": "Server URL",
+      "type": "url",
+      "placeholder": "http://192.168.1.2:8080",
+      "required": true
+    },
+    {
+      "key": "apiKey",
+      "label": "API Key",
+      "type": "password",
+      "description": "Wird verschlüsselt gespeichert und nie an den Browser gesendet.",
+      "required": true
+    }
+  ],
+  "statOptions": [
+    {
+      "key": "stat1",
+      "label": "Erster Wert",
+      "description": "Was zeigt dieser Wert an?",
+      "defaultEnabled": true
+    },
+    {
+      "key": "stat2",
+      "label": "Zweiter Wert",
+      "defaultEnabled": true
+    }
+  ],
+  "supportedSizes": ["1x1", "2x1"],
+  "api": {
+    "stats": {
+      "path": "/api/status?token={config.apiKey}"
+    },
+    "mappings": [
+      {
+        "key": "stat1",
+        "label": "Erster Wert",
+        "path": "data.value1",
+        "format": "number",
+        "icon": "activity"
+      },
+      {
+        "key": "stat2",
+        "label": "Zweiter Wert",
+        "path": "data.value2",
+        "format": "number",
+        "icon": "gauge"
+      }
+    ],
+    "widgetData": {
+      "value1": "data.value1"
+    }
+  },
+  "widgets": {
+    "2x1": {
+      "type": "row",
+      "gap": 12,
+      "children": [
+        {
+          "type": "gauge",
+          "value": "widgetData.value1",
+          "label": "Erster Wert",
+          "size": 52
+        },
+        {
+          "type": "stats",
+          "max": 2
+        }
+      ]
+    }
+  }
+}
