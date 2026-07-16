@@ -1,29 +1,29 @@
-# Plugin-Template (Format v2)
+# Plugin Template (format v2)
 
-Starter für eine neue Dominion Enhanced App. Ein Plugin ist nur ein Ordner:
+Starter for a new Dominion Enhanced App. A plugin is just a folder:
 
 ```
 my-service/
-  plugin.json    # PFLICHT — Manifest: Metadaten, configFields, statOptions, api/widgets
-  adapter.js     # OPTIONAL — eigene Logik, nur wenn der No-Code api-Block nicht reicht
-  README.md      # OPTIONAL — Doku für Nutzer
+  plugin.json    # REQUIRED — manifest: metadata, configFields, statOptions, api/widgets
+  adapter.js     # OPTIONAL — custom logic, only when the No-Code api block isn't enough
+  README.md      # OPTIONAL — docs for users
 ```
 
-## Loslegen
+## Getting started
 
-1. Ordner kopieren und umbenennen (`id` in `plugin.json` muss zum Zweck passen)
-2. `plugin.json` anpassen: Metadaten, `configFields`, `statOptions`
-3. Datenquelle wählen — **genau eine**:
-   - **No-Code**: `api`-Block (Endpoint + JSON-Pfad-Mappings) — reicht für die meisten Dienste
-   - **adapter.js**: `adapter.example.js` umbenennen und den `api`-Block entfernen (für Login-Flows, mehrere Requests, Berechnungen)
-4. Ordner als ZIP packen (der Plugin-Ordner muss die oberste Ebene im ZIP sein)
-5. Hochladen: **Einstellungen > Community Apps**
+1. Copy and rename the folder (the `id` in `plugin.json` must match the purpose)
+2. Adjust `plugin.json`: metadata, `configFields`, `statOptions`
+3. Pick a data source — **exactly one**:
+   - **No-Code**: `api` block (endpoint + JSON path mappings) — enough for most services
+   - **adapter.js**: rename `adapter.example.js` and remove the `api` block (for login flows, multiple requests, calculations)
+4. Pack the folder as a ZIP (the plugin folder must be the top level inside the ZIP)
+5. Upload: **Settings > Community Apps**
 
-## Validieren ohne Dashboard
+## Validate without a dashboard
 
-Mit dem [Dominion MCP Server](https://github.com/Virus250188/Dominion_MCP) kann ein
-KI-Agent das Manifest gegen die Original-Dashboard-Regeln validieren, Widgets
-previewen und das Upload-ZIP bauen.
+With the [Dominion MCP Server](https://github.com/Virus250188/Dominion_MCP) an AI
+agent can validate the manifest against the original dashboard rules, preview
+widgets, and build the upload ZIP.
 
-Formale Spezifikation: [plugin.schema.json](https://github.com/Virus250188/Dominion_Public/blob/main/docs/schemas/plugin.schema.json) ·
-Ausführlicher Guide: [Plugin Development Guide (v2)](https://github.com/Virus250188/Dominion_Public/blob/main/docs/plugin-development-v2.md)
+Formal specification: [plugin.schema.json](https://github.com/Virus250188/Dominion_Public/blob/main/docs/schemas/plugin.schema.json) ·
+Full guide: [Plugin Development Guide (v2)](https://github.com/Virus250188/Dominion_Public/blob/main/docs/plugin-development-v2.md)

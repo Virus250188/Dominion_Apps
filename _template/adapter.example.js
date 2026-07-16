@@ -1,33 +1,33 @@
-// OPTIONAL: Eigene Logik statt des No-Code "api"-Blocks.
+// OPTIONAL: Custom logic instead of the No-Code "api" block.
 //
-// Aktivieren:
-//   1. Diese Datei in "adapter.js" umbenennen
-//   2. Den kompletten "api"-Block aus plugin.json ENTFERNEN
-//      (ein Plugin hat immer genau EINE Datenquelle: api ODER adapter.js)
+// To activate:
+//   1. Rename this file to "adapter.js"
+//   2. REMOVE the entire "api" block from plugin.json
+//      (a plugin always has exactly ONE data source: api OR adapter.js)
 //
-// Die Sandbox stellt bereit: fetch (abgesichert, mit Timeout), console,
+// The sandbox provides: fetch (guarded, with timeout), console,
 // JSON, Math, Date, URL, URLSearchParams.
-// NICHT verfügbar: require, process, fs, Buffer, WebCrypto, Timer.
+// NOT available: require, process, fs, Buffer, WebCrypto, timers.
 
 exports.fetchStats = async function (config) {
   const res = await fetch(`${config.apiUrl}/api/status`, {
     headers: { Authorization: `Bearer ${config.apiKey}` },
   });
-  if (!res.ok) throw new Error(`Dienst antwortet mit HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`Service responded with HTTP ${res.status}`);
   const data = await res.json();
 
   return {
     stats: [
-      { key: "stat1", label: "Erster Wert", value: data.value1, icon: "activity" },
-      { key: "stat2", label: "Zweiter Wert", value: data.value2, icon: "gauge" },
+      { key: "stat1", label: "First value", value: data.value1, icon: "activity" },
+      { key: "stat2", label: "Second value", value: data.value2, icon: "gauge" },
     ],
-    // Optional: Werte für die deklarativen Widgets (widgetData.*-Bindings)
+    // Optional: values for the declarative widgets (widgetData.* bindings)
     widgetData: { value1: data.value1 },
   };
 };
 
-// Optional, aber empfohlen: eigener Verbindungstest fürs Config-Modal
+// Optional but recommended: custom connection test for the config modal
 exports.testConnection = async function (config) {
   await exports.fetchStats(config);
-  return { ok: true, message: "Verbindung erfolgreich" };
+  return { ok: true, message: "Connection successful" };
 };

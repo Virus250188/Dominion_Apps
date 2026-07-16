@@ -5,7 +5,7 @@
   "name": "My Service",
   "version": "1.0.0",
   "author": "Your Name",
-  "description": "Kurzbeschreibung — was zeigt die Kachel an?",
+  "description": "Short description — what does the tile show?",
   "category": "System",
   "icon": "activity",
   "color": "#8b5cf6",
@@ -21,20 +21,20 @@
       "key": "apiKey",
       "label": "API Key",
       "type": "password",
-      "description": "Wird verschlüsselt gespeichert und nie an den Browser gesendet.",
+      "description": "Stored encrypted and never sent to the browser.",
       "required": true
     }
   ],
   "statOptions": [
     {
       "key": "stat1",
-      "label": "Erster Wert",
-      "description": "Was zeigt dieser Wert an?",
+      "label": "First value",
+      "description": "What does this value show?",
       "defaultEnabled": true
     },
     {
       "key": "stat2",
-      "label": "Zweiter Wert",
+      "label": "Second value",
       "defaultEnabled": true
     }
   ],
@@ -46,14 +46,14 @@
     "mappings": [
       {
         "key": "stat1",
-        "label": "Erster Wert",
+        "label": "First value",
         "path": "data.value1",
         "format": "number",
         "icon": "activity"
       },
       {
         "key": "stat2",
-        "label": "Zweiter Wert",
+        "label": "Second value",
         "path": "data.value2",
         "format": "number",
         "icon": "gauge"
@@ -71,7 +71,7 @@
         {
           "type": "gauge",
           "value": "widgetData.value1",
-          "label": "Erster Wert",
+          "label": "First value",
           "size": 52
         },
         {

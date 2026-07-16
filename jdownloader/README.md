@@ -1,69 +1,69 @@
 # JDownloader — Dominion Enhanced App
 
-Zeigt live auf deinem Dominion-Dashboard, was in deinem JDownloader (z.B. auf dem
-NAS) läuft — **und steuert ihn direkt aus der Kachel**. Die Datenverbindung läuft
-über die **MyJDownloader-Cloud**, kein direkter LAN-Zugriff nötig.
+Shows live on your Dominion dashboard what your JDownloader (e.g. on your NAS)
+is doing — **and controls it straight from the tile**. The data connection runs
+through the **MyJDownloader cloud**, no direct LAN access required.
 
-## Voraussetzungen
+## Requirements
 
-- Ein (kostenloses) [MyJDownloader-Konto](https://my.jdownloader.org), mit dem
-  dein JDownloader verbunden ist
-- Dominion Dashboard **v2.1 oder neuer** (Actions-API für die Steuer-Buttons)
+- A free [MyJDownloader account](https://my.jdownloader.org) with your
+  JDownloader connected to it
+- Dominion Dashboard **v2.1 or newer** (Actions API for the control buttons)
 
-## Einrichtung
+## Setup
 
-Einstellungen > Community Apps > Upload → `jdownloader.zip`. Beim Hinzufügen der
-Kachel fragt das Config-Modal:
+Settings > Community Apps > Upload → `jdownloader.zip`. When adding the tile,
+the config modal asks for:
 
-- **JDownloader-Adresse**: deine eigene Oberfläche, z.B. `http://192.168.1.50:5800`.
-  Wird beim Klick auf die Kachel geöffnet. Ein Standardwert ist hier nicht
-  sinnvoll, weil die Adresse bei jedem anders ist.
-- **E-Mail / Passwort**: dieselben Zugangsdaten wie auf my.jdownloader.org.
-  Das Passwort wird verschlüsselt gespeichert und nie an den Browser gesendet.
-- **Geräte-Name** (optional): z.B. dein NAS. Leer = erstes Gerät im Konto
+- **JDownloader URL**: your own web UI, e.g. `http://192.168.1.50:5800`.
+  Opened when you click the tile. A default value makes no sense here because
+  the address is different for everyone.
+- **E-mail / Password**: the same credentials as on my.jdownloader.org.
+  The password is stored encrypted and never sent to the browser.
+- **Device name** (optional): e.g. your NAS. Empty = first device in the account
 
-`api.jdownloader.org` musst du **nirgends** eintragen — die Cloud-Adresse ist im
-Adapter fest verdrahtet.
+You never need to enter `api.jdownloader.org` anywhere — the cloud endpoint
+is fixed in the adapter.
 
 ## Tiles
 
-- **1x1**: Linkgrabber-Zähler, Download-Speed, aktive Downloads
-- **2x1**: Werte plus Steuer-Buttons
-- **2x2**: Fortschritts-Gauge, Werte, Download-Liste, volle Steuerung, Status
+- **1x1**: linkgrabber count, download speed, active downloads
+- **2x1**: values plus control buttons
+- **2x2**: progress gauge, values, download list, full controls, status
 
-## Steuerung
+## Controls
 
-Alle Aktionen laufen **serverseitig** — der Browser sendet nur den Action-Key.
+All actions run **server-side** — the browser only sends the action key.
 
-| Button | Aktion |
+| Button | Action |
 |---|---|
-| **Start** | Downloads starten (nur wenn gestoppt) |
-| **Pause** | Downloads pausieren (nur wenn laufend) |
-| **Weiter** | Pause aufheben (nur wenn pausiert) |
-| **Stop** | Downloads stoppen (mit Rückfrage) |
-| **Grab** | Linkgrabber-Pakete in die Downloadliste verschieben und starten |
-| **Leeren** | Linkgrabber verwerfen (mit Rückfrage) |
+| **Start** | Start downloads (only when stopped) |
+| **Pause** | Pause downloads (only when running) |
+| **Resume** | Resume from pause (only when paused) |
+| **Stop** | Stop downloads (with confirmation) |
+| **Grab** | Move linkgrabber packages to the download list and start |
+| **Clear** | Discard the linkgrabber (with confirmation) |
 
-## Benachrichtigungen
+## Notifications
 
-Pro Kachel aktivierbar: **Download fertig** (an), **Neue Links im Linkgrabber**
-(an), **Downloads beendet** (aus). Erkennung per State-Diff ab dem zweiten Poll.
+Enable per tile: **Download finished** (on), **New links in linkgrabber** (on),
+**Downloads idle** (off). Detection via state diff from the second poll onward.
 
-## Technisch
+## Technical
 
-`adapter.js` implementiert den MyJDownloader-Handshake (SHA-256-Secrets,
-HMAC-signierte GETs, AES-128-CBC Geräte-Calls) komplett in reinem JS, weil die
-Plugin-Sandbox weder WebCrypto noch Buffer/btoa/TextEncoder bereitstellt. Die
-Krypto ist gegen Node's `crypto` verifiziert; Handshake, Stats, alle Actions und
-die Notification-Diffs sind in einer Sandbox-Nachbildung end-to-end getestet.
+`adapter.js` implements the MyJDownloader handshake (SHA-256 secrets,
+HMAC-signed GETs, AES-128-CBC device calls) entirely in pure JS, because the
+sandbox provides neither WebCrypto nor Buffer/btoa/TextEncoder. The crypto is
+verified against Node's `crypto`; handshake, stats, all actions, and the
+notification diffs are tested end-to-end in a sandbox replica.
 
-Genutzte Geräte-Endpunkte: `/linkgrabberv2/queryPackages|moveToDownloadlist|clearList`,
+Device endpoints used: `/linkgrabberv2/queryPackages|moveToDownloadlist|clearList`,
 `/downloadcontroller/getSpeedInBps|getCurrentState|start|pause|stop`,
 `/downloadsV2/queryPackages`.
 
-**Zustandslos:** die Sandbox hat keinen Speicher, der Adapter loggt sich bei jedem
-Poll neu ein. Poll-Intervall moderat halten (sonst drosselt MyJDownloader mit 429 —
-der Adapter meldet das klar zurück).
+**Stateless:** the sandbox has no persistent memory, the adapter logs in on
+every poll. Keep the poll interval moderate (otherwise MyJDownloader throttles
+with 429 — the adapter reports this clearly).
 
-Inoffiziell, basiert auf der öffentlich dokumentierten MyJDownloader-API.
-Kein AppWork/JDownloader-Produkt.
+Unofficial, based on the publicly documented MyJDownloader API.
+Not an AppWork/JDownloader product.
