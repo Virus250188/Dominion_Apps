@@ -9,6 +9,7 @@ No TypeScript, no build step. Upload the ZIP and it's live immediately.
 
 | App | Description | Source | Download |
 |-----|-------------|--------|----------|
+| **Home Assistant** | Entity display with domain-grouped picker, custom labels, color-coded values | [`home-assistant/`](home-assistant/) | [App Catalog](https://github.com/Virus250188/Dominion_Public/tree/main/docs/apps/home-assistant) |
 | **JDownloader** | MyJDownloader cloud — linkgrabber, speed, download list, full tile controls, notifications | [`jdownloader/`](jdownloader/) | [App Catalog](https://github.com/Virus250188/Dominion_Public/tree/main/docs/apps/jdownloader) |
 
 More apps are in the works. Ready-to-install ZIPs live in the
@@ -17,6 +18,7 @@ More apps are in the works. Ready-to-install ZIPs live in the
 ## Structure
 
 ```
+├── home-assistant/ App source (plugin.json + adapter.js + README)
 ├── jdownloader/    App source (plugin.json + adapter.js + README)
 └── _template/      Starter template for new apps (format v2)
 ```
